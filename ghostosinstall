@@ -245,6 +245,7 @@ set -u
 GH=https://github.com/gh0st-8221
 mkdir -p ~/git ~/.config
 for r in arch-dotfiles ghostwm gboot ginit ghostlauncher; do git clone --depth 1 "\$GH/\$r" ~/git/\$r; done
+git clone --depth 1 https://github.com/Zagitta/gpu-unlock ~/git/gpu-unlock || echo "gpu-unlock clone failed"
 for r in xdg-desktop-portal-termfilechooser-git yay-bin; do git clone --depth 1 https://aur.archlinux.org/\$r.git ~/git/\$r; done
 (cd ~/git/yay-bin && makepkg -si --noconfirm)
 if [ -n "\$AUR" ] && command -v yay >/dev/null; then
@@ -269,6 +270,10 @@ rm -f /home/\$USER_/.ghostos-user.sh
 
 H=/home/\$USER_
 D=\$H/git/arch-dotfiles
+
+if [ -d "\$H/git/gpu-unlock" ]; then
+	(cd "\$H/git/gpu-unlock" && make install) || echo "gpu-unlock install failed"
+fi
 
 wget -O /usr/bin/xscreencopy "\$GH/xscreencopy/raw/refs/heads/main/xscreencopy" && chmod +x /usr/bin/xscreencopy
 if [ -f \$D/etc/chromium/policies/managed/catppuccin.json ]; then

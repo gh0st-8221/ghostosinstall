@@ -305,9 +305,9 @@ ucode=''
 [ -f /boot/amd-ucode.img ] && ucode="\${ucode}initrd /amd-ucode.img
 "
 {
-	printf 'timeout 0\ndefault 1\ntitle gboot\n\n'
+	printf 'timeout 0\ndefault 2\ntitle gboot\n\n'
 	[ -f /boot/EFI/Linux/arch-ginit.efi ] && printf 'entry Arch Linux (ginit)\nefi /EFI/Linux/arch-ginit.efi\n\n'
-	printf 'entry Arch Linux (ginit, plain initramfs)\nkernel /vmlinuz-linux\n%sinitrd /%s\noptions root=UUID=$ROOTUUID rw quiet init=/usr/local/bin/ginit\n\n' "\$ucode" "\$ginit_img"
+	printf 'entry Arch Linux (ginit, plain initramfs)\nkernel /vmlinuz-linux\n%sinitrd /%s\noptions root=UUID=$ROOTUUID rw quiet init=/usr/local/bin/ginit gpu_unlock.targets=all\n\n' "\$ucode" "\$ginit_img"
 	printf 'entry Arch Linux (systemd, rescue)\nkernel /vmlinuz-linux\n%sinitrd /initramfs-linux.img\noptions root=UUID=$ROOTUUID rw\n\n' "\$ucode"
 	[ -f /boot/EFI/Microsoft/Boot/bootmgfw.efi ] && printf 'entry Windows\nefi /EFI/Microsoft/Boot/bootmgfw.efi\n\n'
 	printf 'entry Firmware setup\nfirmware\n\nentry Reboot\nreboot\n\nentry Shutdown\nshutdown\n'

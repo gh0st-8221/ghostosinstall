@@ -244,7 +244,7 @@ cat > /home/\$USER_/.ghostos-user.sh <<'USEREOF'
 set -u
 GH=https://github.com/gh0st-8221
 mkdir -p ~/git ~/.config
-for r in arch-dotfiles ghostwm gboot ginit ghostlauncher; do git clone --depth 1 "\$GH/\$r" ~/git/\$r; done
+for r in arch-dotfiles ghostwm gboot ginit ghostlauncher dlaunch; do git clone --depth 1 "\$GH/\$r" ~/git/\$r; done
 git clone --depth 1 https://github.com/Zagitta/gpu-unlock ~/git/gpu-unlock || echo "gpu-unlock clone failed"
 git clone --depth 1 git://git.suckless.org/st ~/git/st || echo "st clone failed"
 for r in xdg-desktop-portal-termfilechooser-git yay-bin; do git clone --depth 1 https://aur.archlinux.org/\$r.git ~/git/\$r; done
@@ -255,6 +255,7 @@ fi
 (cd ~/git/xdg-desktop-portal-termfilechooser-git && makepkg -si --noconfirm) || echo "termfilechooser failed"
 (cd ~/git/ghostwm && sudo make install) || echo "ghostwm failed"
 (cd ~/git/ghostlauncher && make && sudo make install && make clean) || echo "ghostlauncher failed"
+(cd ~/git/dlaunch && make && sudo make install && make clean) || echo "dlaunch failed"
 (cd ~/git/st && make && sudo make install && make clean) || echo "st failed"
 (cd ~/git/gboot && make) || echo "gboot build failed, the prebuilt dist/gbootx64.efi is used"
 cp -r ~/git/arch-dotfiles/.config/. ~/.config/
